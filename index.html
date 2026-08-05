@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metropolitan Museum of Art</title>
+    <link rel="stylesheet" href="museum.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div>
+            <button id="museumLogo" type="button" aria-label="Show menu">🏛️</button>
+            <h1>Metropolitan Museum of Art</h1>
+            <button id="menuToggle" aria-label="Open menu">☰</button>
+
+        </div>
+        <div id="mobileMenu">
+            <button id="listOfItems" type="button">Search Items 🔍</button>
+            <a id="callMobile" href="tel:+12125357710" aria-label="Call the Metropolitan Museum of Art">📞</a>
+        </div>
+    </header>
+
+    <section id="mainBodyContent">
+        <img src="images/akicholong.jpg" alt="Museum artwork" id="image">
+        <section id="museumInfo">
+            <button id="currentExhibitions" type="button">What is happening?</button>
+            <h3>Current Exhibitions</h3>
+            <div id="objectProperties"></div>
+            <h3>Measurements</h3>
+            <div id="measurementProperties"></div>
+
+        </section>
+    </section>
+    <script src="js/museum.js"></script>
+    <script src="js/listOfItemsModal.js"></script>
+</body>
+
+</html>

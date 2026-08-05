@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0f1115;
+    --panel: #1a1f2b;
+    --panel-2: #232a3a;
+    --text: #f2f4f8;
+    --muted: #b7c0d1;
+    --accent: #7fb6ff;
+    --accent-2: #ffd580;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 10% 0%, #1b2232 0%, var(--bg) 55%);
+    color: var(--text);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(15, 17, 21, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+#header>div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+}
+
+#museumLogo {
+    font-size: 2.4rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+#header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin: 0 16px;
+    color: var(--text);
+}
+
+#menuToggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#mobileMenu {
+    display: none;
+    padding: 12px 32px 18px;
+    border-top: 1px solid var(--border);
+    background: rgba(15, 17, 21, 0.92);
+}
+
+#mobileMenu a,
+#mobileMenu button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    padding: 8px 12px;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+#mobileMenu.open {
+    display: flex;
+}
+
+#mainBodyContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+}
+
+#image {
+    width: 100%;
+    border-radius: 24px;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    max-height: 480px;
+}
+
+#museumInfo {
+    background: linear-gradient(145deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 28px 30px;
+    box-shadow: var(--shadow);
+}
+
+#currentExhibitions {
+    background: linear-gradient(120deg, var(--accent), #4b86ff);
+    border: none;
+    color: #08101a;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(79, 134, 255, 0.25);
+    margin-bottom: 18px;
+}
+
+h3 {
+    margin-top: 18px;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    color: var(--accent-2);
+}
+
+#objectProperties,
+#measurementProperties {
+    display: grid;
+    gap: 10px;
+}
+
+#objectProperties div,
+#measurementProperties div {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#objectProperties span:first-child,
+#measurementProperties span:first-child {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+#objectProperties span:last-child,
+#measurementProperties span:last-child {
+    color: var(--accent);
+    word-break: break-word;
+}
+
+@media (max-width: 980px) {
+    #mainBodyContent {
+        grid-template-columns: 1fr;
+    }
+
+    #image {
+        max-height: 360px;
+    }
+}
+
+@media (max-width: 720px) {
+    #header>div {
+        padding: 16px 20px;
+        gap: 12px;
+    }
+
+    #header h1 {
+        font-size: 1.05rem;
+    }
+
+    #menuToggle {
+        display: inline-flex;
+    }
+
+    #mainBodyContent {
+        padding: 24px 16px 48px;
+    }
+}
